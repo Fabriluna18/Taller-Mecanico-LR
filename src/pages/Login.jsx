@@ -11,12 +11,12 @@ function Login() {
     >
       <div className="login-wrapper">
 
-        {/* Logo */}
+{/* Logo */}
         <div className="logo-wrap">
           <img src={logo} alt="Taller Luis Roldan" className="logo-img" />
         </div>
 
-        {/* Card */}
+{/* Card */}
         <div className="login-box">
 
           <h1>Iniciar Sesión</h1>
