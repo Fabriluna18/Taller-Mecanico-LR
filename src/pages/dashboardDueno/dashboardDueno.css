@@ -1,0 +1,606 @@
+/* =========================================================
+   DASHBOARD DUEÑO — estilo unificado con Dashboard Admin
+========================================================= */
+
+/* =========================
+   Layout global
+========================= */
+.dashboard-dueno {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #0d1117;
+  color: #e2e8f0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.dueno-main {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.dueno-content {
+  padding: 24px 28px;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+.dueno-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  min-width: 220px;
+  padding: 24px 0;
+  background: #111827;
+  border-right: 1px solid #1f2d45;
+}
+
+.sidebar-logo {
+  padding: 0 20px 24px;
+  border-bottom: 1px solid #1f2d45;
+}
+
+.logo-img {
+  width: 170px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.dueno-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 12px;
+}
+
+.dueno-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  color: #64748b;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.dueno-nav-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+}
+
+.dueno-nav-item.nav-active {
+  background: rgba(59, 130, 246, 0.12);
+  border-left: 3px solid #3b82f6;
+  border-radius: 0 8px 8px 0;
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.nav-icon {
+  font-size: 16px;
+}
+
+.nav-label {
+  flex: 1;
+}
+
+.sidebar-footer {
+  padding: 0 12px;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 10px 20px;
+  background: #3b82f6;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.logout-btn:hover {
+  background: #2563eb;
+}
+
+/* =========================================================
+   HEADER — sticky igual que el admin
+========================================================= */
+.dueno-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: -24px -28px 24px;
+  padding: 24px 28px 16px;
+  background: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.dueno-title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.dueno-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.dueno-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.date-chip {
+  padding: 7px 14px;
+  background: #1a2235;
+  border: 1px solid #1f2d45;
+  border-radius: 8px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.period-btns {
+  display: flex;
+  overflow: hidden;
+  background: #1a2235;
+  border: 1px solid #1f2d45;
+  border-radius: 8px;
+}
+
+.period-btn {
+  padding: 7px 14px;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.period-btn:hover {
+  color: #e2e8f0;
+}
+
+.period-btn.period-active {
+  background: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* =========================================================
+   METRIC CARDS — mismo sistema que stat-card del admin
+========================================================= */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.metric-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #1a2235;
+  border: 1px solid #1f2d45;
+  border-radius: 12px;
+  transition: transform 0.15s;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+}
+
+.metric-left {
+  flex: 1;
+}
+
+.metric-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.metric-valor {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.metric-var {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.metric-var.var-green {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.metric-var.var-red {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 20px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   CHARTS
+========================================================= */
+.dueno-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.dueno-chart-card {
+  padding: 18px;
+  background: #1a2235;
+  border: 1px solid #1f2d45;
+  border-radius: 12px;
+}
+
+.chart-title {
+  margin: 0 0 14px;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dueno-tooltip {
+  padding: 10px 14px;
+  background: #1a2235;
+  border: 1px solid #1f2d45;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.dueno-tooltip p {
+  margin: 2px 0;
+}
+
+.tooltip-label {
+  margin: 0 0 6px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Pie */
+.pie-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.pie-center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.pie-total {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.pie-label {
+  margin: 0;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-name {
+  flex: 1;
+  color: #94a3b8;
+}
+
+.legend-value {
+  font-weight: 600;
+}
+
+/* =========================================================
+   TABLAS
+========================================================= */
+.dueno-table-card {
+  padding: 18px;
+  background: #1a2235;
+  border: 1px solid #1f2d45;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.table-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.ver-link {
+  background: transparent;
+  border: none;
+  color: #3b82f6;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.ver-link:hover {
+  color: #60a5fa;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.dueno-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.dueno-table th {
+  padding: 8px 12px;
+  border-bottom: 1px solid #1f2d45;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.dueno-table td {
+  padding: 12px;
+  border-bottom: 1px solid #1f2d45;
+  vertical-align: middle;
+  color: #cbd5e1;
+}
+
+.dueno-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dueno-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.04);
+}
+
+/* =========================================================
+   DOUBLE ROW
+========================================================= */
+.dueno-double-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* =========================================================
+   RESUMEN DEL NEGOCIO
+========================================================= */
+.resumen-negocio {
+  padding: 18px;
+  background: #1a2235;
+  border: 1px solid #1f2d45;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.resumen-title {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.resumen-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #1f2d45;
+  border-radius: 10px;
+  transition: all 0.15s;
+}
+
+.resumen-card:hover {
+  background: rgba(59, 130, 246, 0.06);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.resumen-icon {
+  font-size: 20px;
+}
+
+.resumen-info {
+  flex: 1;
+}
+
+.resumen-label {
+  margin: 0 0 4px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.resumen-num {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.resumen-sub {
+  margin: 0;
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* =========================================================
+   BADGES
+========================================================= */
+.tipo-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tipo-badge.tipo-apertura  { background: rgba(34,197,94,0.15);   color: #22c55e; }
+.tipo-badge.tipo-venta     { background: rgba(59,130,246,0.15);  color: #3b82f6; }
+.tipo-badge.tipo-gasto     { background: rgba(239,68,68,0.15);   color: #ef4444; }
+.tipo-badge.tipo-retiro    { background: rgba(251,146,60,0.15);  color: #fb923c; }
+.tipo-badge.tipo-cierre    { background: rgba(148,163,184,0.15); color: #94a3b8; }
+.tipo-badge.tipo-entrada   { background: rgba(34,197,94,0.15);   color: #22c55e; }
+.tipo-badge.tipo-salida    { background: rgba(239,68,68,0.15);   color: #ef4444; }
+
+.estado-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.estado-badge.badge-pendiente  { background: rgba(234,179,8,0.2);  color: #facc15; }
+.estado-badge.badge-proceso    { background: rgba(59,130,246,0.2); color: #3b82f6; }
+.estado-badge.badge-completado { background: rgba(34,197,94,0.2);  color: #22c55e; }
+.estado-badge.badge-completo   { background: rgba(34,197,94,0.2);  color: #22c55e; }
+.estado-badge.badge-trabajo    { background: rgba(234,179,8,0.2);  color: #facc15; }
+
+/* =========================================================
+   UTILIDADES
+========================================================= */
+.fw-600      { font-weight: 600; color: #e2e8f0; }
+.text-muted  { color: #64748b; }
+.monto-positivo { color: #22c55e; font-weight: 600; }
+.monto-negativo { color: #ef4444; font-weight: 600; }
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+.dueno-sidebar::-webkit-scrollbar,
+.dueno-main::-webkit-scrollbar,
+.table-wrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dueno-sidebar::-webkit-scrollbar-track,
+.dueno-main::-webkit-scrollbar-track,
+.table-wrapper::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+.dueno-sidebar::-webkit-scrollbar-thumb,
+.dueno-main::-webkit-scrollbar-thumb,
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: #1f2d45;
+  border-radius: 4px;
+}
+
+.dueno-sidebar::-webkit-scrollbar-thumb:hover,
+.dueno-main::-webkit-scrollbar-thumb:hover,
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 1400px) {
+  .metrics-grid    { grid-template-columns: repeat(3, 1fr); }
+  .resumen-grid    { grid-template-columns: repeat(3, 1fr); }
+  .dueno-charts-row { grid-template-columns: 1fr; }
+  .dueno-double-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .resumen-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .dashboard-dueno { flex-direction: column; }
+  .dueno-sidebar   { width: 100%; height: auto; }
+  .dueno-content   { padding: 16px; }
+  .dueno-header    { margin: -16px -16px 16px; padding: 16px 16px 12px; }
+  .metrics-grid    { grid-template-columns: 1fr; }
+  .resumen-grid    { grid-template-columns: 1fr; }
+}

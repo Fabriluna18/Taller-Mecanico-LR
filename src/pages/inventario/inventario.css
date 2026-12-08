@@ -1,0 +1,279 @@
+/* =========================================================
+   PAGE
+========================================================= */
+
+.inventario-page {
+  min-height: 100vh;
+  padding: 28px 32px;
+  color: #e2e8f0;
+}
+
+.page-header h1 {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.inventario-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.search-input {
+  width: 260px;
+  padding: 9px 16px;
+
+  background: #1a2235;
+  border: 1px solid #1f2d45;
+  border-radius: 8px;
+
+  color: #e2e8f0;
+  font-size: 14px;
+  outline: none;
+
+  transition: border-color 0.15s;
+}
+
+.search-input::placeholder {
+  color: #64748b;
+}
+
+.search-input:focus {
+  border-color: #3b82f6;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.inventario-table-wrap {
+  background: #1a2235;
+  border: 1px solid #1f2d45;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.inventario-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.inventario-table thead tr {
+  border-bottom: 1px solid #1f2d45;
+}
+
+.inventario-table th {
+  padding: 14px 18px;
+  text-align: left;
+
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+
+  color: #94a3b8;
+  background: #151c2c;
+}
+
+.inventario-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid #1f2d45;
+
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.inventario-table td,
+.inventario-table th {
+  border-left: none !important;
+  border-right: none !important;
+}
+
+.inventario-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.04);
+}
+
+.inventario-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   BOTONES
+========================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 8px 14px;
+  height: 34px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #fff;
+  cursor: pointer;
+
+  transition: all 0.15s ease;
+}
+
+.btn-sm {
+  background-color: #155006;
+  height: 30px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.btn-lg {
+  height: 38px;
+  padding: 9px 18px;
+}
+
+.btn-primary,
+.btn-nuevo {
+  background: #3b82f6;
+}
+
+.btn-primary:hover,
+.btn-nuevo:hover {
+  background: #2563eb;
+}
+
+.btn-edit {
+  background: #ca8a04;
+}
+
+.btn-edit:hover {
+  background: #a16207;
+}
+
+.btn-historial {
+  background: #475569;
+}
+
+.btn-historial:hover {
+  background: #334155;
+}
+
+.btn-usar,
+.btn-danger {
+  background: #dc2626;
+}
+
+.btn-usar:hover,
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #1f2d45;
+  color: #e2e8f0;
+}
+
+.btn-outline:hover {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+/* =========================================================
+   STOCK
+========================================================= */
+
+.stock-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stock-num {
+  font-weight: 700;
+  color: #f8fafc;
+  min-width: 22px;
+}
+
+.stock-badge {
+  padding: 4px 10px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  border: 1px solid transparent;
+}
+
+.stock-ok {
+  background: rgba(22, 163, 74, 0.12);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.25);
+}
+
+.stock-bajo {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.25);
+}
+
+.stock-vacio {
+  background: rgba(220, 38, 38, 0.12);
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.25);
+}
+
+/* =========================================================
+   FILAS
+========================================================= */
+
+.row-stock-bajo {
+  background: rgba(245, 158, 11, 0.04);
+}
+
+.row-stock-vacio {
+  background: rgba(220, 38, 38, 0.05);
+}
+
+/* =========================================================
+   ACCIONES
+========================================================= */
+
+.inv-acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   PAGINACION
+========================================================= */
+
+.paginacion {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+
+  padding: 16px 20px;
+
+  border-top: 1px solid #1f2d45;
+  background: #1a2235;
+}

@@ -179,3 +179,52 @@ body {
   transform: translateY(0);
   opacity: 0.75;
 }
+
+
+.error-msg {
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.1);
+  border: 1px solid #e74c3c;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+
+
+.forgot-password-link {
+  width: 100%;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: rgba(120, 180, 255, 0.9);
+  font-size: 14px;
+  font-family: 'Exo 2', Arial, sans-serif;
+  cursor: pointer;
+  transition: color 0.2s;
+  text-decoration: none;
+  padding: 0;
+}
+
+.link-btn:hover {
+  color: #4fa3ff;
+  text-decoration: underline;
+}
+
+.success-msg{
+  color: rgba(255, 255, 255, 0.877);
+}
+
+.email-display{
+  color: rgba(255, 255, 255, 0.877); ;
+}
+
+.email-sent-info{
+  color: rgba(255, 255, 255, 0.877);
+}
