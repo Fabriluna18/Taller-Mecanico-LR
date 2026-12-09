@@ -1,16 +1,99 @@
-# React + Vite
+# Taller LR — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema de gestión para el taller mecánico **Taller LR**. Esta es la SPA hecha con React + Vite; consume la API REST del backend ([mi-backend-tallerLR](https://github.com/Fabriluna18/mi-backend-tallerLR)).
 
-Currently, two official plugins are available:
+![Login](docs/capturas/login.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- **Login por rol** (`dueno`, `admin`, `personal`) con JWT y recuperación de contraseña por email.
+- **Panel del dueño**: resumen de ingresos, gastos, ganancia neta, servicios realizados y horas trabajadas, con gráficos por día / semana / mes.
+- **Clientes**: alta, edición, perfil con vehículos e historial, desactivar / reactivar.
+- **Taller**: órdenes de servicio con estados (pendiente, en proceso, finalizado) y anulación.
+- **Servicios**: catálogo con precio base y tiempo estimado.
+- **Inventario**: stock con alertas de stock bajo e historial de movimientos.
+- **Empleados**: gestión del personal y registro de asistencia con código numérico.
+- **Caja**: apertura / cierre, movimientos por método de pago y exportación a CSV.
+- **Panel del personal**: vista simplificada para mecánicos, para avanzar el estado de las órdenes y registrar asistencia.
+- Cierre de sesión automático por inactividad.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Capturas
 
-## Expanding the ESLint configuration
+### Panel del dueño
+![Panel del dueño](docs/capturas/dueno-resumen.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Clientes
+![Clientes](docs/capturas/clientes.png)
+
+### Taller (órdenes de servicio)
+![Taller](docs/capturas/taller.png)
+
+### Servicios
+![Servicios](docs/capturas/servicios.png)
+
+### Inventario
+![Inventario](docs/capturas/inventario.png)
+
+### Caja
+![Caja](docs/capturas/caja.png)
+
+### Panel del personal
+![Panel del personal](docs/capturas/personal.png)
+
+## Tecnologías
+
+- React 19
+- Vite 8
+- React Router 7
+- Recharts (gráficos)
+- React Icons
+
+## Puesta en marcha
+
+Requisitos: Node.js y el [backend](https://github.com/Fabriluna18/mi-backend-tallerLR) corriendo (por defecto en `http://localhost:3001`).
+
+```bash
+npm install
+npm run dev
+```
+
+La app queda en http://localhost:5173.
+
+### Configuración
+
+La URL de la API se toma de la variable `VITE_API_URL` (ver `src/config/api.js`). Para apuntar a otro backend, crear un archivo `.env`:
+
+```
+VITE_API_URL=http://localhost:3001/api
+```
+
+### Scripts
+
+| Comando           | Descripción                        |
+| ----------------- | ---------------------------------- |
+| `npm run dev`     | Servidor de desarrollo             |
+| `npm run build`   | Build de producción en `dist/`     |
+| `npm run preview` | Sirve el build localmente          |
+| `npm run lint`    | ESLint                             |
+
+## Estructura
+
+```
+src/
+├── App.jsx                  # Rutas (una por rol)
+├── components/
+│   └── ProtectedRoute.jsx   # Protege las rutas según el rol guardado
+├── config/
+│   └── api.js               # URL base de la API
+└── pages/
+    ├── login/               # Login, olvidé mi contraseña, reset
+    ├── dashboardDueno/
+    ├── dashboardAdmin/
+    ├── dashboardPersonal/
+    ├── clientes/
+    ├── taller/
+    ├── servicios/
+    ├── inventario/
+    ├── empleados/
+    └── caja/
+```
